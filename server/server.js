@@ -1,7 +1,6 @@
 import express from "express";
 import { Router } from "./routes/routes";
 import cors from "cors";
-import { connecToDatabase } from "./db/conn";
 
 require("dotenv").config({ path: "./.env" });
 
@@ -11,8 +10,6 @@ app.use(cors());
 app.use(Router);
 const port = process.env.PORT || "3000";
 
-// Run the server
 app.listen(port, async () => {
-	// perform Database connection when the server starts
-	console.log(`listening to port ${port}`);
+  console.log(`listening to port ${port}`);
 });
